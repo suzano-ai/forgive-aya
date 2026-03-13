@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Forgive Me?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 500px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .message {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .no-btn {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .no-btn:hover {
+            background: #e8e8e8;
+            border-color: #999;
+        }
+
+        .no-btn.fleeing {
+            position: relative;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            animation: scaleUp 0.5s ease-out;
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #667eea;
+            opacity: 0.7;
+            animation: fall 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .playful-message {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .button-container {
+            position: relative;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji" id="emoji">😔</div>
+        <h1 id="title">I'm Sorry</h1>
+        <p class="message" id="message">
+            Aya, I messed up. Will you forgive me? 🥺
+        </p>
+
+        <div class="buttons" id="buttons">
+            <button class="yes-btn" onclick="handleYes()">Yes! 💛</button>
+            <button class="no-btn" id="noBtn" onmouseover="fleeButton()" onclick="handleNo()">No</button>
+        </div>
+
+        <p class="playful-message hidden" id="pleading">
+            Come on... just click yes! 🙏
+        </p>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+
+        function handleYes() {
+            const container = document.querySelector('.container');
+            const emoji = document.getElementById('emoji');
+            const title = document.getElementById('title');
+            const message = document.getElementById('message');
+            const buttons = document.getElementById('buttons');
+
+            emoji.textContent = '🎉';
+            title.textContent = 'YES! 🎊';
+            message.innerHTML = 'You\'re the best! I knew you\'d forgive me! 💛<br>I promise to be better.';
+            buttons.innerHTML = '<button class="yes-btn" onclick="location.reload()" style="margin-top: 20px;">Again?</button>';
+
+            // Confetti
+            createConfetti();
+
+            container.classList.add('success-message');
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        }
+
+        function handleNo() {
+            noClickCount++;
+            const emoji = document.getElementById('emoji');
+            const message = document.getElementById('message');
+            const pleading = document.getElementById('pleading');
+            const noBtn = document.getElementById('noBtn');
+
+            if (noClickCount === 1) {
+                emoji.textContent = '😢';
+                message.innerHTML = 'Are you SURE? 😭<br><br>I really didn\'t mean to...';
+                pleading.classList.remove('hidden');
+            } else if (noClickCount === 2) {
+                emoji.textContent = '💔';
+                message.innerHTML = 'Okay, I\'ll just sit here and wait...';
+                pleading.innerHTML = 'Just so you know, I\'m eating ice cream alone rn 🍦';
+                noBtn.textContent = 'Still No';
+            } else if (noClickCount === 3) {
+                emoji.textContent = '🐕';
+                message.innerHTML = 'Even the dog is disappointed in me 😩';
+                pleading.innerHTML = 'This is getting dramatic...';
+                noBtn.textContent = 'No (Again)';
+            } else {
+                emoji.textContent = '🎭';
+                message.innerHTML = 'Fine, I\'ll just accept my fate as the villain in this story 🖤';
+                pleading.innerHTML = 'But seriously, can we talk? 🤔';
+                noBtn.textContent = 'Still Nope';
+            }
+        }
+
+        function fleeButton() {
+            const noBtn = document.getElementById('noBtn');
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `fall ${2 + Math.random() * 1}s ease-out forwards`;
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+    </script>
+</body>
+</html>
